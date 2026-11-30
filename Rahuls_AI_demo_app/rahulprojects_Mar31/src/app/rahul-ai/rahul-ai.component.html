@@ -1,0 +1,24 @@
+<div class="ai-container">
+  <div class="logo-header">
+    <img src="assets/rahulAI.png" alt="Company Logo" class="company-logo">
+  </div>
+
+  <!-- Excel File Picker -->
+  <div class="file-upload">
+    <label>Upload Excel File: </label>
+    <input type="file" (change)="onFileChange($event)" accept=".xlsx, .xls, .csv">
+  </div>
+
+  <div class="chat-window">
+    <div *ngFor="let msg of messages" class="message-box">
+      <strong>{{ msg.sender === 'user' ? 'You:' : 'AI:' }}</strong> {{ msg.text }}
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input [(ngModel)]="userInput" placeholder="Ask about your Excel data..." (keyup.enter)="sendPrompt()">
+    <button (click)="sendPrompt()" [disabled]="isLoading">
+      {{ isLoading ? 'Thinking...' : 'Send' }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+/* Ensure the parent container restricts overflowing children */
+.ai-container {
+  max-width: 600px; /* Adjust to match your desired layout width */
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Constrain the logo header wrapper */
+.logo-header {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Scale the image responsively to fit inside the parent container */
+.company-logo {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.chat-window {
+  height: 300px;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  padding: 10px;
+  margin-bottom: 15px;
+  background-color: #f9f9f9;
+}
+
+.response-box {
+  background-color: #e3f2fd;
+  padding: 10px;
+  border-radius: 5px;
+  white-space: pre-wrap; /* Maintains Llama3's formatting */
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex-grow: 1;
+  padding: 8px;
+}
+
+button {
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: #ccc;
+}
